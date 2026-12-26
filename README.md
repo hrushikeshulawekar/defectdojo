@@ -1,4 +1,3 @@
-# defectdojo
 # DefectDojo + Trivy: Setup Guide (from scratch)
 
 Run DefectDojo on a Linux VM with Docker, scan a container image with Trivy and import the results to view them as dashboards and charts.
@@ -76,10 +75,10 @@ Replace the image name with yours.
 
 ```bash
 # Vulnerability report (import this into DefectDojo as "Trivy Scan")
-trivy image -f json -o trivy-report.json evil08/my-flask-app:latest
+trivy image -f json -o trivy-report.json YOUR_IMAGE:TAG
 
 # SBOM (a package list, NOT importable as a Trivy scan)
-trivy image --format spdx-json --output spdx.json evil08/my-flask-app:latest
+trivy image --format spdx-json --output spdx.json YOUR_IMAGE:TAG
 
 # Optional: scan the SBOM with Grype, then import as "Anchore Grype"
 grype sbom:./spdx.json -o json > grype-report.json
